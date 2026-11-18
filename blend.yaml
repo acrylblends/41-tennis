@@ -4,9 +4,12 @@ apiVersion: blends.acryl.dev/v1alpha1
 kind: Blueprint
 metadata:
   id: acrylblends.tennis
-  name: tennis
+  name: "Tennis"
   version: 0.1.0
-  visibility: private # `npm run save` never pushes a private app to a public remote
+  category: gaming
+  description: "A 3D arcade tennis game in the browser: singles and doubles, topspin, slice and lob, slow-motion power serves and an instant replay, with your phone as a motion racket and a 1v1 match mode."
+  license: MIT
+  visibility: public
 spec:
   runtime: cordis
   parameters:
@@ -18,6 +21,12 @@ spec:
     # The home page's widgets: a feature plugin puts its UI on the home page with ctx.home.widget, and it leaves with the plugin.
     - id: home
       name: home
+    # The game: its files in plugins/game/public/, served at the app's root, so the first screen is the game.
+    - id: game
+      name: game
+    # The match relay: the phone racket and the 1v1 match share their state through /api (in memory).
+    - id: relay
+      name: relay
     - id: routes
       name: routes
     # A feature is a plugin: its folder plugins/<name>/ plus a row of its own above this one (`- id: notes` / `name: notes`), which Settings > Plugins
